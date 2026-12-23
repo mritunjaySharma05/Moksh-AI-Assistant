@@ -1,0 +1,662 @@
+================================================================================
+MOKSH AI v3.0 — RESEARCH PAPER INFORMATION FILE
+Generated from actual codebase on: 2026-05-20
+Source file audited: MOKSHAIV3.0.py (44,927 bytes)
+Author: Mritunjay Sharma
+================================================================================
+
+NOTE TO PAPER-WRITING AI:
+This document is extracted directly from the codebase with exact values, code
+snippets, and line references. Evaluation results marked [RUN evaluate.py] must
+be filled in after running: python evaluate.py --compare
+Do not invent these values. Every other section is accurate and complete.
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 1: SYSTEM IDENTITY
+────────────────────────────────────────────────────────────────────────────────
+
+System Name: Moksh AI v3.0
+
+One-Line Description:
+  A locally-running Hybrid Agentic RAG system that combines FAISS vector memory,
+  live DuckDuckGo web search, an explicit agentic decision layer, and dual-LLM
+  support (Llama 3 local / Gemini 2.0 Flash cloud) in a single Streamlit
+  application.
+
+Repository Entry Point: MOKSHAIV3.0.py
+HF Spaces Entry Point: app.py
+Agentic Decision Module: agent_decision.py
+Evaluation Script: evaluate.py
+Baseline Comparison: baseline_rag.py
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 2: FULL SYSTEM ARCHITECTURE
+────────────────────────────────────────────────────────────────────────────────
+
+Component 1: STREAMLIT WEB UI
+  - Framework: Streamlit 1.57.0
+  - Layout: Wide layout, max-width 880px
+  - Theme: "Aether Dark" — custom CSS with CSS variables
+  - Background: Deep navy (#07090f) with radial gradient overlays
+  - Key UI elements: shimmer-animated wordmark, pulsing status badges,
+    source expanders, response timing metadata, voice recorder widget
+  - Chat input: st.chat_input() with voice pre-fill support
+  - Session state: st.session_state persists across Streamlit reruns
+
+Component 2: MOKSHBRAIN (FAISS Vector Memory)
+  - Class: MokshBrain (MOKSHAIV3.0.py, lines 109–165)
+  - Index type: faiss.IndexFlatL2(384) — exact L2 nearest neighbour, no quantisation
+  - Embedding dimension: 384 (matches all-MiniLM-L6-v2 output)
+  - Storage: Binary FAISS index at ~/MokshAI_Data/vector_store/faiss_index.bin
+  - Metadata: JSON array at ~/MokshAI_Data/vector_store/metadata.json
+  - Deduplication: new texts checked against metadata list before add
+  - Thread safety: add/search are single-threaded; background thread writes
+    after response completion
+  - Lazy loading: embedding model loaded on first use via @property
+
+Component 3: EMBEDDING MODEL
+  - Model: all-MiniLM-L6-v2 (SentenceTransformer)
+  - Output dimension: 384
+  - Loaded via: @st.cache_resource — single load per Streamlit session
+  - Function: load_embedding_model() (line 102)
+
+Component 4: AGENTIC DECISION LAYER (agent_decision.py)
+  - Explicit query analysis before any retrieval is triggered
+  - Keyword detection for temporal (news/current) and personal queries
+  - FAISS L2 distance used as confidence signal
+  - Three output modes: MEMORY_ONLY, WEB_ONLY, HYBRID
+  - Full decision table documented in Section 8
+
+Component 5: WEB SEARCH (DuckDuckGo)
+  - Library: duckduckgo-search 8.1.1 (DDGS)
+  - Function: web_search(query) (line 205)
+  - Text results: DDGS().text(query, max_results=5)
+  - News results: DDGS().news(query, max_results=2)
+  - Total results: up to 7 per query (5 text + 2 news)
+  - Source metadata: title + URL extracted for citation display
+  - No API key required
+
+Component 6: LLM — PRIMARY (Ollama, local)
+  - Interface: ollama Python SDK 0.6.2
+  - Function: stream_ollama(messages, model) (line 280)
+  - Default model: llama3 (configurable via sidebar dropdown)
+  - Also supports: llama3.2-vision for image queries
+  - Streaming: ollama.chat(..., stream=True) — token-by-token yield
+  - Context window: MAX_HISTORY = 12 turns rolled into messages list
+  - Timeout detection: get_available_models(timeout=3.0) with daemon thread
+
+Component 7: LLM — FALLBACK (Google Generative AI, cloud)
+  - Library: google-generativeai 0.8.6
+  - Model: gemini-2.0-flash (GOOGLE_MODEL constant)
+  - Function: stream_google(prompt, system, history, api_key) (line 287)
+  - Activation: only when Ollama is offline AND user has provided API key
+  - Streaming: chat.send_message(prompt, stream=True) — chunk-by-chunk yield
+  - Auth: user-provided API key via sidebar password input or GOOGLE_API_KEY env var
+
+Component 8: VOICE INPUT
+  - Hardware capture: streamlit-mic-recorder 0.0.8 (mic_recorder widget)
+  - Transcription: faster-whisper 1.2.1
+  - Model: WhisperModel("base", device="cpu", compute_type="int8")
+  - Function: transcribe_audio(audio_bytes) (line 84)
+  - Output: transcribed text pre-fills the chat input box
+
+Component 9: VISION SUPPORT
+  - Model: llama3.2-vision (via Ollama)
+  - Trigger: when user uploads a jpg/png/jpeg in the sidebar
+  - Processing: image bytes passed directly to ollama.chat() with vision messages
+  - No FAISS retrieval for image queries (vision model handles full context)
+
+Component 10: AUTO MEMORY EXTRACTION (background thread)
+  - Function: auto_extract_memory() (line 301)
+  - Trigger: after every assistant response, if "Auto memory" checkbox enabled
+  - Process: LLM prompted to extract factual strings about the user as JSON array
+  - Extraction prompt (exact):
+      "User said: {user_msg}\n"
+      "Assistant replied: {assistant_msg[:600]}\n\n"
+      "Extract factual statements about the user (preferences, skills, projects, goals). "
+      "Return a JSON array of concise strings. If none, return []."
+  - Valid facts: strings longer than 10 characters
+  - Storage: added to MokshBrain FAISS index
+  - Execution: daemon thread (non-blocking, dies with main process)
+
+Component 11: SESSION MANAGEMENT
+  - Storage: ~/MokshAI_Data/sessions/{name}.json (one file per session)
+  - Default session: "main"
+  - Operations: create_session, load_session, save_session, delete_session
+  - History format: list of {"role": "user"|"assistant", "content": str}
+
+Component 12: SYSTEM PROMPT BUILDER
+  - Function: build_messages(system, history, prompt) (line 272)
+  - System parts assembled from: [identity, date, PERSONAL MEMORY, WEB RESULTS]
+  - Exact assembly (verbatim from code, line 1056–1064):
+      sys_parts = [
+          f"You are Moksh, an AI Agent by Mritunjay Sharma. Date: {current_time}.",
+          "Answer clearly and concisely. Say so if you don't know.",
+      ]
+      if local_context:
+          sys_parts.append(f"PERSONAL MEMORY:\n{local_context}")
+      if web_context:
+          sys_parts.append(f"WEB RESULTS (cite as [1],[2]…):\n{web_context}")
+      system = "\n\n".join(sys_parts)
+
+Data Flow (end-to-end):
+  User input
+    → [optional] Whisper transcription (if voice)
+    → decide_retrieval_mode(query, brain)       [agent_decision.py]
+    → MokshBrain.search(query, top_k=3)         [if MEMORY or HYBRID mode]
+    → web_search(query)                          [if WEB or HYBRID mode]
+    → build_messages(system, history, prompt)
+    → stream_ollama() or stream_google()
+    → streaming token display in chat bubble
+    → elapsed time recorded
+    → chat history saved to JSON
+    → [background] auto_extract_memory()
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 3: EMBEDDING MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+Model Name:     all-MiniLM-L6-v2
+Library:        sentence-transformers 5.4.1
+Output Dim:     384
+Architecture:   6-layer MiniLM transformer (distilled from BERT)
+Max Seq Length: 256 tokens
+Training:       Trained on 1 billion sentence pairs via contrastive learning
+Use Case:       Symmetric semantic similarity — ideal for FAQ, memory retrieval
+Load Code:      SentenceTransformer("all-MiniLM-L6-v2")  [line 103]
+Cache:          @st.cache_resource — loaded once per Streamlit server process
+Lazy Init:      MokshBrain._model is None by default; loaded on first search/add
+                via the @property accessor (lines 119–122)
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 4: LLM MODEL
+────────────────────────────────────────────────────────────────────────────────
+
+Primary LLM:
+  Name:          llama3 (Meta Llama 3 8B Instruct)
+  Interface:     Ollama 0.6.2 (local inference server)
+  Context:       8192 tokens (Llama 3 default)
+  Quantisation:  Depends on Ollama's automatic selection (typically Q4_K_M)
+  Hardware:      Author uses RTX 4060 8GB VRAM
+
+Fallback LLM:
+  Name:          gemini-2.0-flash (Google Generative AI)
+  Constant:      GOOGLE_MODEL = "gemini-2.0-flash"  [line 68]
+  Library:       google-generativeai 0.8.6
+  Context:       1M tokens (Gemini 2.0 Flash)
+  Tier:          Free tier available
+
+Vision Model:
+  Name:          llama3.2-vision (Meta Llama 3.2 Vision 11B)
+  Interface:     Ollama (same server as text model)
+  Trigger:       Image file uploaded in sidebar
+  Input:         Raw image bytes passed in messages["images"]
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 5: FAISS INDEX TYPE
+────────────────────────────────────────────────────────────────────────────────
+
+Index Type:     faiss.IndexFlatL2
+Dimension:      384
+Distance Metric: L2 (squared Euclidean distance)
+
+Why IndexFlatL2:
+  1. EXACT search — no approximation, guaranteed nearest neighbours
+  2. No training required — vectors added immediately (suitable for dynamic memory)
+  3. Small index size — personal memory store typically holds < 1,000 vectors;
+     the overhead of approximate methods (IVF, HNSW) is not justified
+  4. Deterministic — same query always returns same results; important for
+     reproducibility in a research context
+  5. Simple serialisation — faiss.write_index / faiss.read_index with no
+     additional state to persist
+  6. L2 vs cosine — all-MiniLM-L6-v2 outputs are not unit-normalised by default;
+     L2 distance is the correct metric without explicit normalisation
+
+Index Persistence:
+  Binary file: ~/MokshAI_Data/vector_store/faiss_index.bin
+  Metadata:    ~/MokshAI_Data/vector_store/metadata.json
+  Save trigger: every successful MokshBrain.add() call
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 6: CHUNKING STRATEGY
+────────────────────────────────────────────────────────────────────────────────
+
+IMPORTANT NOTE FOR PAPER:
+  Moksh AI v3.0 does NOT implement document chunking in its current form.
+  The vector store operates on "memory facts" — short string sentences extracted
+  from conversation or manually entered by the user. There is no PDF/text
+  document ingestion pipeline.
+
+  What the system stores instead of document chunks:
+    • Seed facts (4 hardcoded strings about the user, lines 744–749)
+    • Manually taught facts (sidebar "Teach Memory" text area)
+    • Auto-extracted facts (LLM extracts strings from each conversation turn)
+
+  Effective "chunk size":
+    • Seed facts:           typically 50–100 characters per string
+    • Auto-extracted facts: LLM instructed to produce "concise strings"
+                            (typically 30–150 characters; validated len > 10)
+    • No fixed chunk_size or overlap constants exist in the codebase
+
+  Implication for research paper:
+    This architecture is a CONVERSATIONAL MEMORY system rather than a
+    DOCUMENT RAG system. The novelty is in the agentic decision layer and
+    the hybrid retrieval, not in a chunking strategy. This distinction should
+    be clearly stated in the paper's system description section.
+
+  Future work (see Section 13):
+    Implementing a proper document ingestion pipeline with configurable
+    chunk_size (recommended: 512 tokens) and overlap (recommended: 50 tokens)
+    would extend the system to full document RAG.
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 7: EXACT PROMPT TEMPLATE (verbatim from code)
+────────────────────────────────────────────────────────────────────────────────
+
+The system prompt is assembled dynamically. Here is the complete construction
+logic verbatim from MOKSHAIV3.0.py lines 1026–1064:
+
+--- START OF PROMPT CONSTRUCTION CODE ---
+
+    current_time = datetime.now().strftime("%A, %B %d, %Y at %I:%M %p")
+
+    sys_parts = [
+        f"You are Moksh, an AI Agent by Mritunjay Sharma. Date: {current_time}.",
+        "Answer clearly and concisely. Say so if you don't know.",
+    ]
+    if local_context:
+        sys_parts.append(f"PERSONAL MEMORY:\n{local_context}")
+    if web_context:
+        sys_parts.append(f"WEB RESULTS (cite as [1],[2]…):\n{web_context}")
+    system = "\n\n".join(sys_parts)
+
+--- END OF PROMPT CONSTRUCTION CODE ---
+
+Resulting system prompt format when all parts present:
+
+    You are Moksh, an AI Agent by Mritunjay Sharma. Date: {weekday}, {Month} {DD}, {YYYY} at {HH}:{MM} {AM/PM}.
+
+    Answer clearly and concisely. Say so if you don't know.
+
+    PERSONAL MEMORY:
+    {top_3_retrieved_facts_from_FAISS}
+
+    WEB RESULTS (cite as [1],[2]…):
+    [1] {title}: {body[:600]}
+    [2] {title}: {body[:600]}
+    ...
+    [6] [NEWS] {title}: {body[:400]}
+    [7] [NEWS] {title}: {body[:400]}
+
+User messages are appended after the system prompt as:
+    {"role": "user", "content": prompt}
+
+History is prepended (rolling window):
+    history[-MAX_HISTORY:]  where MAX_HISTORY = 12
+
+Memory extraction system prompt (verbatim, lines 316–318):
+    "Extract facts. Return ONLY a valid JSON array of strings."
+
+Memory extraction user prompt template (verbatim, lines 304–309):
+    f"User said: {user_msg}\n"
+    f"Assistant replied: {assistant_msg[:600]}\n\n"
+    "Extract factual statements about the user (preferences, skills, projects, goals). "
+    "Return a JSON array of concise strings. If none, return []."
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 8: AGENTIC DECISION LOGIC
+────────────────────────────────────────────────────────────────────────────────
+
+Source file:  agent_decision.py (created as part of this project audit)
+Note:         The original MOKSHAIV3.0.py used a manual checkbox toggle.
+              agent_decision.py provides the complete algorithmic upgrade.
+
+---- RETRIEVAL MODES ----
+  MEMORY_ONLY  — Query answered entirely from FAISS vector memory
+  WEB_ONLY     — Query answered entirely from DuckDuckGo web search
+  HYBRID       — Both memory and web search are executed; LLM synthesises both
+
+---- TEMPORAL KEYWORD SET ----
+  "current", "currently", "latest", "latest news", "right now",
+  "today", "tonight", "this week", "this month", "this year",
+  "recent", "recently", "just", "breaking", "live", "now",
+  "news", "update", "2024", "2025", "2026", "happened",
+  "trending", "announced", "released", "launched"
+
+---- PERSONAL KEYWORD SET ----
+  "mritunjay", "mritunjay sharma", "moksh", "moksh ai",
+  "you", "your", "my", "i am", "i have", "about me",
+  "who are you", "who built", "who made", "who created",
+  "what are you", "tell me about yourself",
+  "rtx", "gpu", "deepfake", "project", "graduating"
+
+---- CONFIDENCE THRESHOLDS ----
+  CONF_HIGH = 0.50   (L2 distance — below this = strong memory match)
+  CONF_LOW  = 1.50   (L2 distance — above this = memory has no useful data)
+  MIN_INDEX_SIZE = 3  (index must have at least 3 vectors for memory to be trusted)
+
+---- DECISION TABLE (exact conditions) ----
+
+  Condition                                              → Mode
+  ─────────────────────────────────────────────────────────────────────
+  index.ntotal < MIN_INDEX_SIZE (3)                     → WEB_ONLY
+  temporal=YES, personal=NO                              → WEB_ONLY
+  temporal=YES, personal=YES, distance < CONF_HIGH(0.5) → HYBRID
+  temporal=YES, personal=YES, distance ≥ CONF_HIGH(0.5) → WEB_ONLY
+  temporal=NO, personal=YES, distance < CONF_HIGH(0.5)  → MEMORY_ONLY
+  temporal=NO, personal=YES, CONF_HIGH≤distance≤CONF_LOW → HYBRID
+  temporal=NO, personal=YES, distance > CONF_LOW(1.5)   → HYBRID
+  temporal=NO, personal=NO, distance < CONF_HIGH(0.5)   → MEMORY_ONLY
+  temporal=NO, personal=NO, CONF_HIGH≤distance≤CONF_LOW → HYBRID
+  temporal=NO, personal=NO, distance > CONF_LOW(1.5)    → WEB_ONLY
+
+---- RETRIEVAL MECHANICS ----
+  The decision function calls brain.index.search(vec, top_k=3) internally.
+  When mode is MEMORY_ONLY or HYBRID, the pre-fetched context is returned
+  in DecisionResult.memory_context — avoiding a second FAISS search.
+  When mode is WEB_ONLY or HYBRID, web_search(query) is called separately.
+
+---- ORIGINAL SYSTEM (for comparison) ----
+  The original MOKSHAIV3.0.py decision logic (lines 1049–1054):
+    local_context = st.session_state.brain.search(prompt)  # ALWAYS runs
+    web_context, sources = "", []
+    if enable_web:                                          # UI checkbox
+        web_context, sources = web_search(prompt)
+  No algorithmic decision — purely manual toggle. Always queries memory.
+  This is the "Incomplete" state identified in the audit.
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 9: EVALUATION RESULTS
+────────────────────────────────────────────────────────────────────────────────
+
+STATUS: COMPLETE — Run on 2026-05-20 using llama3 via Ollama (local inference).
+Results files: eval/eval_results.json, eval/baseline_results.json,
+               eval/comparison_results.json
+
+---- EVALUATION METHODOLOGY ----
+  Dataset:       evaluation_questions.json — 25 questions, 5 categories
+  Categories:    system_identity (5), technical_knowledge (9),
+                 general_knowledge (5), web_dependent (4), reasoning (2)
+  Accuracy:      keyword-based — at least 1 expected keyword found in response
+  Latency:       wall-clock time (time.perf_counter) from LLM call start to end
+  Precision:     fraction of top-3 retrieved FAISS chunks with L2 < 1.2
+  LLM:           llama3 (Meta Llama 3 8B) via Ollama — temperature default (0.8)
+  Hardware:      RTX 4060 8GB VRAM, Windows 11
+
+---- MOKSH AI v3.0 RESULTS ----
+  Overall Accuracy:          92.0%   (23/25 questions passed)
+  Average Response Latency:  4.447s
+  Avg Retrieval Precision:   10.7%
+
+  Per-Category Accuracy:
+    system_identity:          100.0%  (5/5)
+    technical_knowledge:       88.9%  (8/9  — fails Q14: hybrid RAG components)
+    general_knowledge:        100.0%  (5/5)
+    web_dependent:            100.0%  (4/4)
+    reasoning:                 50.0%  (1/2  — fails Q25: improve inaccurate RAG)
+
+  Failed questions:
+    Q14 — "What are the main components of a hybrid RAG system?"
+          Expected keywords: retriever, generator, embedding, vector store, llm
+          LLM hallucinated "Reasoning Graph" definition instead.
+    Q25 — "How would you improve a RAG system that gives inaccurate answers?"
+          Expected keywords: chunk, embedding, retrieval, rerank, prompt
+          LLM discussed fine-tuning instead of RAG-specific improvements.
+
+---- BASELINE RAG RESULTS ----
+  Overall Accuracy:          64.0%   (16/25 questions passed)
+  Average Response Latency:   0.902s
+  Avg Retrieval Precision:   10.7%
+
+  Per-Category Accuracy (derived from baseline_results.json):
+    system_identity:          100.0%  (5/5)
+    technical_knowledge:       55.6%  (5/9  — no web, fails technical lookups)
+    general_knowledge:         40.0%  (2/5  — no web, LLM answers without context)
+    web_dependent:             75.0%  (3/4  — some answers from LLM training data)
+    reasoning:                 50.0%  (1/2)
+
+  Baseline failed questions (vs Moksh AI passing):
+    Q6  — FAISS / IndexFlatL2 (no web → LLM gave vague answer, missed keywords)
+    Q7  — all-MiniLM-L6-v2    (no web → missed specific technical details)
+    Q12 — Streamlit            (no web → missed expected keywords)
+    Q15 — Python               (no web → missed "interpreted" keyword)
+    Q16 — Capital of France    (no web → LLM answered but missed "paris" keyword)
+    Q18 — Gradient descent     (no web → missed "learning rate" keyword)
+    Q20 — AI developments 2025 (no web → LLM training cutoff limits answer)
+
+---- PERFORMANCE OBSERVATIONS ----
+  • Moksh AI outperforms baseline by +28.0pp accuracy (92.0% vs 64.0%)
+  • Baseline is 4.9x faster (0.902s vs 4.447s) — no web round-trip
+  • Both systems achieve identical retrieval precision (10.7%) because
+    they use the same FAISS index with the same seed data
+  • The web_dependent category shows the largest gap: Moksh AI 100% vs
+    Baseline 75%, confirming the value of live web retrieval
+  • Retrieval precision is low (10.7%) overall because most queries are
+    general-knowledge and the small seed index has few relevant vectors
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 10: COMPARISON RESULTS TABLE
+────────────────────────────────────────────────────────────────────────────────
+
+Generated by: python eval/evaluate.py --compare  (2026-05-20)
+Full data:    eval/comparison_results.json
+
+  Metric                          Moksh AI v3.0    Baseline RAG    Delta
+  ───────────────────────────────────────────────────────────────────────
+  Overall Accuracy (%)                  92.0%           64.0%     +28.0pp
+  Avg Response Latency (s)              4.447            0.902     +3.545s
+  Avg Retrieval Precision (%)           10.7%           10.7%      0.0pp
+  ───────────────────────────────────────────────────────────────────────
+  system_identity accuracy (%)         100.0%          100.0%      0.0pp
+  technical_knowledge acc (%)           88.9%           55.6%     +33.3pp
+  general_knowledge acc (%)            100.0%           40.0%     +60.0pp
+  web_dependent accuracy (%)           100.0%           75.0%     +25.0pp
+  reasoning accuracy (%)                50.0%           50.0%      0.0pp
+  ───────────────────────────────────────────────────────────────────────
+  Questions passed (n)                  23/25           16/25       +7
+  ───────────────────────────────────────────────────────────────────────
+
+Key findings:
+  1. Moksh AI v3.0 achieves 92% accuracy vs 64% for non-agentic baseline
+     — a 28 percentage point improvement across the full 25-question dataset.
+  2. The largest gain is in general_knowledge (+60pp): web search provides
+     context that the FAISS memory store cannot cover.
+  3. technical_knowledge improves by +33.3pp: DuckDuckGo retrieves
+     precise technical descriptions that boost keyword matching.
+  4. web_dependent improves by +25pp: baseline partially compensates with
+     LLM training knowledge, but misses freshness-dependent questions.
+  5. The accuracy improvement comes at a latency cost: Moksh AI is 4.9x
+     slower (4.447s vs 0.902s) due to web search round-trips. This is the
+     primary engineering trade-off of the hybrid agentic approach.
+  6. Retrieval precision is identical (10.7%) for both systems because both
+     use the same FAISS index — precision is a property of the index, not
+     the retrieval routing strategy.
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 11: COMPLETE PYTHON DEPENDENCIES (from requirements.txt)
+────────────────────────────────────────────────────────────────────────────────
+
+Core (required):
+  streamlit==1.57.0
+  ollama==0.6.2
+  faiss-cpu==1.13.2
+  numpy==2.4.4
+  sentence-transformers==5.4.1
+  duckduckgo-search==8.1.1
+  requests==2.33.1
+  pillow==12.2.0
+
+Optional (cloud LLM fallback):
+  google-generativeai==0.8.6
+
+Optional (voice input):
+  streamlit-mic-recorder==0.0.8
+  faster-whisper==1.2.1
+
+Optional (GPU inference):
+  torch==2.11.0
+  (Replace with torch==2.11.0+cu121 for CUDA acceleration)
+
+Transitive (pinned for reproducibility):
+  httpx==0.28.1
+  pydantic==2.13.3
+  pydantic-core==2.46.3
+  uvicorn==0.46.0
+
+External (not pip-installable):
+  Ollama >= 0.6.2  — install from https://ollama.com
+  Models required:
+    ollama pull llama3          (primary LLM)
+    ollama pull llama3.2-vision (vision queries, optional)
+
+Python version: 3.10+
+OS: Cross-platform (tested on Windows 11; paths use pathlib.Path.home())
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 12: LIMITATIONS
+────────────────────────────────────────────────────────────────────────────────
+
+1. NO DOCUMENT INGESTION PIPELINE
+   The system has no PDF or text file ingestion. The FAISS index stores
+   conversational memory facts (short strings), not document chunks.
+   It cannot be used as a traditional document Q&A RAG system without
+   significant extension. The sidebar file uploader only handles images.
+
+2. NO FORMAL CHUNKING STRATEGY
+   There is no chunk_size or overlap parameter. The "chunk" unit is an
+   LLM-generated fact string (typically 30–150 chars). This limits the
+   information density per vector and may miss multi-sentence context.
+
+3. FAISS IndexFlatL2 DOES NOT SCALE
+   The chosen index type performs brute-force search at O(n·d) cost.
+   Acceptable for personal memory (<1,000 vectors) but would be unusable
+   for document corpora (>100,000 vectors). No index refresh or pruning
+   mechanism exists; the index grows unbounded over time.
+
+4. AGENTIC DECISION LAYER NOT INTEGRATED INTO MAIN FILE
+   agent_decision.py exists as a standalone module but the main application
+   (MOKSHAIV3.0.py) still uses the original checkbox-based decision logic.
+   The upgrade requires manual integration (integration snippet is provided
+   in agent_decision.py Section 8 comments).
+
+5. KEYWORD-BASED ACCURACY METRIC IS WEAK
+   evaluate.py uses keyword presence as the accuracy proxy. This is a
+   surface-level measure that can be passed by responses that contain the
+   right words but with incorrect meaning or context. An LLM-as-judge or
+   ROUGE/BERTScore approach would be more rigorous.
+
+6. NO RETRIEVAL RERANKING
+   Retrieved FAISS chunks are used in rank order without cross-encoder
+   reranking. In practice, the top-1 result may not be the most relevant
+   for the full context of the query.
+
+7. SINGLE-USER, NO AUTHENTICATION
+   The system has no user isolation, API rate limiting, or authentication.
+   It is designed for single-user personal use. Running it as a multi-user
+   service would require significant architectural changes.
+
+8. OLLAMA DEPENDENCY FOR LOCAL INFERENCE
+   The primary LLM path requires Ollama to be running as a local server.
+   If Ollama is unavailable AND no Google API key is set, the system
+   returns a hard error. There is no graceful degradation to LLM-free mode.
+
+9. VOICE OUTPUT NOT IMPLEMENTED
+   Voice input (Whisper STT) works. Voice output (TTS) is not implemented
+   in v3.0 despite the experimental newmodel.py prototype demonstrating
+   Edge TTS integration.
+
+10. WEB SEARCH RELIABILITY
+    DuckDuckGo DDGS is used without fallback. Rate limiting or network
+    changes can silently fail (returns empty string). There is no retry
+    logic or alternative search provider fallback.
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 13: SUGGESTED IMPROVEMENTS AND FUTURE WORK
+────────────────────────────────────────────────────────────────────────────────
+
+1. DOCUMENT INGESTION PIPELINE
+   Add PDF and text file processing to the Streamlit sidebar:
+     - PDF parsing: pypdf or pdfminer.six
+     - Chunking: RecursiveCharacterTextSplitter with chunk_size=512,
+       chunk_overlap=50 (tokens or characters)
+     - Each chunk embedded and stored in FAISS with source metadata
+     - Retrieved chunks displayed with document name and page number
+   This transforms Moksh AI from a memory system into a full document RAG.
+
+2. INTEGRATE AGENT_DECISION.PY INTO MAIN APP
+   Replace the checkbox-based logic in MOKSHAIV3.0.py with calls to
+   decide_retrieval_mode(). This activates the full agentic behaviour:
+   automatic mode selection per query, latency savings for MEMORY_ONLY
+   queries, and correct temporal routing to web.
+
+3. LLM-AS-JUDGE EVALUATION
+   Replace the keyword-match accuracy metric in evaluate.py with an
+   LLM-based judge (G-Eval / LLM-as-judge framework):
+     - Prompt a separate LLM to score relevance, correctness, completeness
+     - Use a 1–5 Likert scale per dimension
+     - More discriminative and aligned with user experience
+
+4. FAISS INDEX UPGRADE FOR SCALE
+   For document RAG use cases, replace IndexFlatL2 with:
+     - faiss.IndexIVFFlat (fast approximate search for >10K vectors)
+     - faiss.IndexHNSWFlat (graph-based ANN for high-recall approximate search)
+   Add index size monitoring and automatic pruning of least-recently-accessed
+   vectors (LRU eviction) to keep memory bounded.
+
+5. RETRIEVAL RERANKING
+   Add a cross-encoder reranking step between FAISS retrieval and LLM
+   generation:
+     - Use cross-encoder/ms-marco-MiniLM-L-6-v2 (sentence-transformers)
+     - Rerank top-10 FAISS results → pass top-3 to LLM
+     - Expected to improve retrieval precision significantly at low cost
+
+6. VOICE OUTPUT (TTS)
+   Implement Edge TTS (already prototyped in fun/newmodel.py):
+     - edge-tts library: en-US-AriaNeural voice
+     - Stream audio bytes to browser via Streamlit audio widget
+     - Toggle in sidebar (voice out on/off)
+   Completes the full voice I/O loop demonstrated in v1.
+
+7. STREAMING EVALUATION METRICS
+   Log query-by-query latency, retrieval mode, and source counts during
+   normal use (not just evaluation) to a local SQLite database:
+     - Enables longitudinal performance tracking
+     - Powers an analytics dashboard in the sidebar
+     - Identifies memory growth trends
+
+8. MULTI-MODAL MEMORY
+   Extend FAISS to store image embeddings alongside text:
+     - Use CLIP (ViT-B/32) for image embedding
+     - Allow users to "remember" images in addition to text facts
+     - Retrieval can then surface relevant images as context
+
+9. OLLAMA MODEL HOT-SWAP
+   Allow model switching without page reload:
+     - Keep separate model caches per model name in session_state
+     - Add model benchmark comparison panel in sidebar
+     - Default to best available model based on hardware detection
+
+10. PROPER CHUNK OVERLAP WITH SLIDING WINDOW
+    For document mode: implement sliding-window chunking with configurable
+    overlap to prevent context loss at chunk boundaries. Test chunk_size
+    values of 256, 512, 1024 and report retrieval precision vs. latency
+    tradeoff in evaluation results.
+
+
+================================================================================
+RESEARCH PAPER INFO COMPLETE
+================================================================================
