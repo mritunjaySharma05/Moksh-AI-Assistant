@@ -9,7 +9,7 @@ outputs three metrics:
   3. Retrieval Precision Score (%) — fraction of retrieved memory chunks that
                                      are semantically relevant (L2 dist < RELEVANCE_THRESHOLD)
 
-Run (from the project root e:\AI AGENT):
+Run (from the v3/ folder):
     python eval/evaluate.py                          # uses Ollama (llama3)
     python eval/evaluate.py --model llama3.1         # specify Ollama model
     python eval/evaluate.py --google-key AIza...     # use Google Gemini instead
