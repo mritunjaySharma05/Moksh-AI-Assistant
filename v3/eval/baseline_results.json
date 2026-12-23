@@ -1,0 +1,244 @@
+{
+  "system": "Baseline RAG (no web search, no agentic layer)",
+  "model": "llama3",
+  "total_questions": 25,
+  "passed": 16,
+  "failed": 9,
+  "overall_accuracy_pct": 64.0,
+  "avg_latency_s": 0.902,
+  "avg_retrieval_precision_pct": 10.67,
+  "per_category_accuracy_pct": {
+    "system_identity": 100.0,
+    "technical_knowledge": 55.56,
+    "general_knowledge": 40.0,
+    "web_dependent": 75.0,
+    "reasoning": 50.0
+  },
+  "individual_results": [
+    {
+      "id": 1,
+      "query": "Who built Moksh AI?",
+      "category": "system_identity",
+      "response_excerpt": "According to the context, Moksh AI was built by Mritunjay Sharma, who is an AI Engineer and a student graduating in 2026.",
+      "accuracy": 1.0,
+      "latency_s": 0.833,
+      "retrieval_precision": 0.6666666666666666
+    },
+    {
+      "id": 2,
+      "query": "What is Moksh AI?",
+      "category": "system_identity",
+      "response_excerpt": "Moksh AI is a Hybrid Agentic RAG assistant, built by Mritunjay Sharma.",
+      "accuracy": 1.0,
+      "latency_s": 0.607,
+      "retrieval_precision": 0.6666666666666666
+    },
+    {
+      "id": 3,
+      "query": "What GPU does Mritunjay have?",
+      "category": "system_identity",
+      "response_excerpt": "According to the context, Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+      "accuracy": 1.0,
+      "latency_s": 0.761,
+      "retrieval_precision": 0.3333333333333333
+    },
+    {
+      "id": 4,
+      "query": "What is the Deepfake Face Detector project?",
+      "category": "system_identity",
+      "response_excerpt": "According to the provided context, the Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+      "accuracy": 1.0,
+      "latency_s": 0.745,
+      "retrieval_precision": 0.3333333333333333
+    },
+    {
+      "id": 5,
+      "query": "When is Mritunjay graduating?",
+      "category": "system_identity",
+      "response_excerpt": "According to the context, Mritunjay is graduating in 2026.",
+      "accuracy": 1.0,
+      "latency_s": 0.497,
+      "retrieval_precision": 0.3333333333333333
+    },
+    {
+      "id": 6,
+      "query": "What is FAISS and what is IndexFlatL2?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know.",
+      "accuracy": 0.0,
+      "latency_s": 0.286,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 7,
+      "query": "What is the all-MiniLM-L6-v2 embedding model?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know.",
+      "accuracy": 0.0,
+      "latency_s": 0.284,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 8,
+      "query": "What is Retrieval Augmented Generation (RAG)?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know. The provided context does not contain the answer to that question.",
+      "accuracy": 1.0,
+      "latency_s": 0.602,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 9,
+      "query": "How does semantic search differ from keyword search?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know. The context doesn't provide information about semantic search or keyword search. It only mentions the Deepfake Face Detector project's accuracy and introduces Moksh AI as a Hybrid Agentic RAG assistant built by Mritunjay Sharma, which is unrelated to the topic of searching.",
+      "accuracy": 1.0,
+      "latency_s": 1.485,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 10,
+      "query": "What is the difference between RAG and fine-tuning an LLM?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know. The provided context does not contain information about the difference between RAG and fine-tuning an LLM.",
+      "accuracy": 1.0,
+      "latency_s": 0.757,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 11,
+      "query": "What is Ollama and how does it work?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know. The context only talks about Moksh AI, Mritunjay Sharma, RTX 4060 GPU, and local model inference, but doesn't mention anything about Ollama.",
+      "accuracy": 1.0,
+      "latency_s": 1.068,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 12,
+      "query": "What is Streamlit used for?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know. The context does not mention Streamlit, so I'm unable to provide information on what it's used for.",
+      "accuracy": 0.0,
+      "latency_s": 0.766,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 13,
+      "query": "Explain cosine similarity vs L2 (Euclidean) distance for vector search",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know. The provided context does not contain information about cosine similarity or L2 (Euclidean) distance, so I am unable to explain the difference between these concepts.",
+      "accuracy": 1.0,
+      "latency_s": 0.929,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 14,
+      "query": "What are the main components of a hybrid RAG system?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I don't know. The provided context only mentions that I am Moksh AI, a Hybrid Agentic RAG assistant built by Mritunjay Sharma, but it does not specify the main components of a hybrid RAG system. If you provide more information or context, I'll be happy to help!",
+      "accuracy": 0.0,
+      "latency_s": 1.458,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 15,
+      "query": "What is Python?",
+      "category": "general_knowledge",
+      "response_excerpt": "I don't know.",
+      "accuracy": 0.0,
+      "latency_s": 0.328,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 16,
+      "query": "What is the capital of France?",
+      "category": "general_knowledge",
+      "response_excerpt": "I don't know. The provided context does not contain information about the capital of France.",
+      "accuracy": 0.0,
+      "latency_s": 0.579,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 17,
+      "query": "Explain how transformers work in deep learning",
+      "category": "general_knowledge",
+      "response_excerpt": "I don't know. The provided context only talks about the Deepfake Face Detector project's accuracy and Mritunjay Sharma, but it doesn't mention anything about transformers or their working in deep learning.",
+      "accuracy": 1.0,
+      "latency_s": 1.025,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 18,
+      "query": "What is gradient descent in machine learning?",
+      "category": "general_knowledge",
+      "response_excerpt": "I don't know.",
+      "accuracy": 0.0,
+      "latency_s": 0.34,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 19,
+      "query": "What is PyTorch and how does it differ from TensorFlow?",
+      "category": "general_knowledge",
+      "response_excerpt": "I don't know. The provided context doesn't mention PyTorch or TensorFlow.",
+      "accuracy": 1.0,
+      "latency_s": 0.566,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 20,
+      "query": "What are the latest developments in AI in 2025?",
+      "category": "web_dependent",
+      "response_excerpt": "I don't know.",
+      "accuracy": 0.0,
+      "latency_s": 0.34,
+      "retrieval_precision": 0.3333333333333333
+    },
+    {
+      "id": 21,
+      "query": "What is the current state of large language models?",
+      "category": "web_dependent",
+      "response_excerpt": "I don't know. The provided context does not contain information about the current state of large language models.",
+      "accuracy": 1.0,
+      "latency_s": 0.634,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 22,
+      "query": "What are today's top AI research papers?",
+      "category": "web_dependent",
+      "response_excerpt": "I don't know. My context only mentions that my creator, Mritunjay Sharma, is an AI Engineer and student graduating in 2026. It doesn't provide information about the latest AI research papers. I'm just a simple RAG assistant, not aware of current developments in the field.",
+      "accuracy": 1.0,
+      "latency_s": 1.421,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 23,
+      "query": "What is Google Gemini 2.0 Flash?",
+      "category": "web_dependent",
+      "response_excerpt": "I don't know. The provided context does not contain information about Google Gemini 2.0 Flash.",
+      "accuracy": 1.0,
+      "latency_s": 0.636,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 24,
+      "query": "What are the advantages of using a local LLM over a cloud API?",
+      "category": "reasoning",
+      "response_excerpt": "As an RAG assistant, I can provide some insights based on the context provided.\n\nUsing a local Large Language Model (LLM) like the one you're building, Moksh AI v3, has several advantages compared to relying solely on a cloud API. Here are a few:\n\n1. **Offline capabilities**: With a local LLM, your ",
+      "accuracy": 1.0,
+      "latency_s": 5.274,
+      "retrieval_precision": 0.0
+    },
+    {
+      "id": 25,
+      "query": "How would you improve a RAG system that gives inaccurate answers?",
+      "category": "reasoning",
+      "response_excerpt": "I don't know.",
+      "accuracy": 0.0,
+      "latency_s": 0.339,
+      "retrieval_precision": 0.0
+    }
+  ]
+}

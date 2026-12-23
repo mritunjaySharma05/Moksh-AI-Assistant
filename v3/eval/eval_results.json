@@ -1,0 +1,717 @@
+{
+  "system": "Moksh AI v3.0 (Hybrid Agentic RAG)",
+  "model": "llama3",
+  "total_questions": 25,
+  "passed": 23,
+  "failed": 2,
+  "overall_accuracy_pct": 92.0,
+  "avg_latency_s": 4.447,
+  "avg_retrieval_precision_pct": 10.67,
+  "per_category_accuracy_pct": {
+    "system_identity": 100.0,
+    "technical_knowledge": 88.89,
+    "general_knowledge": 100.0,
+    "web_dependent": 100.0,
+    "reasoning": 50.0
+  },
+  "individual_results": [
+    {
+      "id": 1,
+      "query": "Who built Moksh AI?",
+      "category": "system_identity",
+      "response_excerpt": "According to my personal memory, Moksh AI was built by Mritunjay Sharma.",
+      "accuracy": 1.0,
+      "latency_s": 7.481,
+      "retrieval_precision": 0.6666666666666666,
+      "retrieved_chunks": [
+        [
+          "User said: I am currently building Moksh AI v3",
+          0.6241
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          0.681
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.2969
+        ]
+      ],
+      "matched_keywords": [
+        "mritunjay",
+        "sharma",
+        "mritunjay sharma"
+      ]
+    },
+    {
+      "id": 2,
+      "query": "What is Moksh AI?",
+      "category": "system_identity",
+      "response_excerpt": "Moksh AI is a Hybrid Agentic RAG (Rule-based Augmented with Generative) assistant built by Mritunjay Sharma.",
+      "accuracy": 1.0,
+      "latency_s": 0.821,
+      "retrieval_precision": 0.6666666666666666,
+      "retrieved_chunks": [
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          0.4281
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          0.7416
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.3378
+        ]
+      ],
+      "matched_keywords": [
+        "hybrid",
+        "rag",
+        "assistant",
+        "agentic"
+      ]
+    },
+    {
+      "id": 3,
+      "query": "What GPU does Mritunjay have?",
+      "category": "system_identity",
+      "response_excerpt": "According to the PERSONAL MEMORY, Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+      "accuracy": 1.0,
+      "latency_s": 0.807,
+      "retrieval_precision": 0.3333333333333333,
+      "retrieved_chunks": [
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          0.5751
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.2666
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.5713
+        ]
+      ],
+      "matched_keywords": [
+        "rtx 4060",
+        "8gb",
+        "vram"
+      ]
+    },
+    {
+      "id": 4,
+      "query": "What is the Deepfake Face Detector project?",
+      "category": "system_identity",
+      "response_excerpt": "The Deepfake Face Detector project is a machine learning model designed to detect deepfakes, which are artificially generated videos or images that appear realistic but are actually fabricated. It achieved an accuracy of 94.05% on a dataset of 140,000 images.",
+      "accuracy": 1.0,
+      "latency_s": 1.314,
+      "retrieval_precision": 0.3333333333333333,
+      "retrieved_chunks": [
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          0.4598
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.5755
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.6063
+        ]
+      ],
+      "matched_keywords": [
+        "94",
+        "accuracy",
+        "deepfake"
+      ]
+    },
+    {
+      "id": 5,
+      "query": "When is Mritunjay graduating?",
+      "category": "system_identity",
+      "response_excerpt": "According to my personal memory, Mritunjay Sharma is set to graduate in 2026.",
+      "accuracy": 1.0,
+      "latency_s": 0.617,
+      "retrieval_precision": 0.3333333333333333,
+      "retrieved_chunks": [
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          0.8935
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.5552
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.6368
+        ]
+      ],
+      "matched_keywords": [
+        "2026"
+      ]
+    },
+    {
+      "id": 6,
+      "query": "What is FAISS and what is IndexFlatL2?",
+      "category": "technical_knowledge",
+      "response_excerpt": "FAISS (Facebook AI Similarity Search) is an open-source library for efficient similarity search and clustering of dense vectors. It provides a flexible framework for indexing and searching large datasets.\n\nIndexFlatL2 is one of the indexing algorithms provided by FAISS, which uses the L2 distance me",
+      "accuracy": 1.0,
+      "latency_s": 3.356,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "User said: my fav cricketer is virat kohli",
+          1.794
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.8017
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.8311
+        ]
+      ],
+      "matched_keywords": [
+        "facebook",
+        "similarity",
+        "vector",
+        "l2",
+        "euclidean",
+        "index"
+      ]
+    },
+    {
+      "id": 7,
+      "query": "What is the all-MiniLM-L6-v2 embedding model?",
+      "category": "technical_knowledge",
+      "response_excerpt": "The all-MiniLM-L6-v2 embedding model is a compact language representation model developed by the Meta AI team. It's based on the original MiniLM model, but with additional improvements and refinements.\n\nThe \"all\" prefix indicates that this model uses all attention heads, unlike some earlier variants",
+      "accuracy": 1.0,
+      "latency_s": 4.096,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.3722
+        ],
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.6194
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.7463
+        ]
+      ],
+      "matched_keywords": [
+        "transformer",
+        "minilm",
+        "embedding"
+      ]
+    },
+    {
+      "id": 8,
+      "query": "What is Retrieval Augmented Generation (RAG)?",
+      "category": "technical_knowledge",
+      "response_excerpt": "Retrieval-Augmented Generation (RAG) is a hybrid approach that combines the strengths of both retrieval-based models and generation-based models. In RAG, a model is trained to retrieve relevant information from a database or knowledge base, and then uses this retrieved information as input for gener",
+      "accuracy": 1.0,
+      "latency_s": 3.405,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.6167
+        ],
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.8549
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.8589
+        ]
+      ],
+      "matched_keywords": [
+        "retrieval",
+        "augmented",
+        "generation"
+      ]
+    },
+    {
+      "id": 9,
+      "query": "How does semantic search differ from keyword search?",
+      "category": "technical_knowledge",
+      "response_excerpt": "I'd be happy to help!\n\nAccording to various sources [1-5], semantic search differs from keyword search in the following ways:\n\n* **Semantic Search**: Focuses on understanding the meaning and intent behind a user's query, matching concepts and ideas rather than just exact words. It uses natural langu",
+      "accuracy": 1.0,
+      "latency_s": 3.154,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.8437
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.8624
+        ],
+        [
+          "User said: my fav cricketer is virat kohli",
+          1.9796
+        ]
+      ],
+      "matched_keywords": [
+        "meaning",
+        "semantic"
+      ]
+    },
+    {
+      "id": 10,
+      "query": "What is the difference between RAG and fine-tuning an LLM?",
+      "category": "technical_knowledge",
+      "response_excerpt": "RAG (Robust Adapter Generation) is a technique used to adapt a pre-trained language model (LLM) to a specific task or domain by adding adapter layers on top of the original model's transformer encoder. This approach allows the model to learn new representations without modifying the underlying LLM a",
+      "accuracy": 1.0,
+      "latency_s": 5.538,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.5762
+        ],
+        [
+          "User said: my fav cricketer is virat kohli",
+          1.84
+        ],
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.9099
+        ]
+      ],
+      "matched_keywords": [
+        "fine-tuning",
+        "rag"
+      ]
+    },
+    {
+      "id": 11,
+      "query": "What is Ollama and how does it work?",
+      "category": "technical_knowledge",
+      "response_excerpt": "Ollama (Open-source Language Model Alignment) is a tool designed to align, fine-tune, and adapt pre-trained language models for various NLP tasks. It allows developers to utilize large-scale language models like LLaMA or OPT on local devices, even without significant computational resources.\n\nTo use",
+      "accuracy": 1.0,
+      "latency_s": 3.43,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.7291
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.7952
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.8097
+        ]
+      ],
+      "matched_keywords": [
+        "ollama",
+        "local",
+        "model"
+      ]
+    },
+    {
+      "id": 12,
+      "query": "What is Streamlit used for?",
+      "category": "technical_knowledge",
+      "response_excerpt": "According to the web results I found:\n\nStreamlit is an open-source Python library used for building interactive web apps using only Python. It's ideal for data scientists, AI/ML engineers, and anyone who wants to deliver interactive data apps quickly. With Streamlit, you can transform your Python sc",
+      "accuracy": 1.0,
+      "latency_s": 2.979,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.7422
+        ],
+        [
+          "User said: my fav cricketer is virat kohli",
+          1.7795
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.7876
+        ]
+      ],
+      "matched_keywords": [
+        "web",
+        "app",
+        "python",
+        "ui",
+        "data"
+      ]
+    },
+    {
+      "id": 13,
+      "query": "Explain cosine similarity vs L2 (Euclidean) distance for vector search",
+      "category": "technical_knowledge",
+      "response_excerpt": "Cosine Similarity and L2 (Euclidean) Distance are two popular metrics used in vector search tasks to measure the similarity or difference between two vectors.\n\n**L2 (Euclidean) Distance:**\nThe Euclidean distance, also known as L2 distance, is a measure of the straight-line distance between two point",
+      "accuracy": 1.0,
+      "latency_s": 9.175,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.7582
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.9751
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.977
+        ]
+      ],
+      "matched_keywords": [
+        "cosine",
+        "dot product",
+        "euclidean",
+        "distance",
+        "angle"
+      ]
+    },
+    {
+      "id": 14,
+      "query": "What are the main components of a hybrid RAG system?",
+      "category": "technical_knowledge",
+      "response_excerpt": "As Moksh AI, a Hybrid Agentic RAG (Reasoning and Generation) assistant, I'm designed to combine the strengths of both reasoning and generation capabilities.\n\nThe main components of a Hybrid RAG system like me include:\n\n1. Reasoning Module: This component is responsible for processing natural languag",
+      "accuracy": 0.0,
+      "latency_s": 3.974,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.3749
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.9007
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.9414
+        ]
+      ],
+      "matched_keywords": []
+    },
+    {
+      "id": 15,
+      "query": "What is Python?",
+      "category": "general_knowledge",
+      "response_excerpt": "According to Wikipedia [1], Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, \"plain English\" naming, and an extensive set of built-in functions.\n\nAdditionally, various sources such ",
+      "accuracy": 1.0,
+      "latency_s": 3.146,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.6871
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.7282
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.7852
+        ]
+      ],
+      "matched_keywords": [
+        "programming",
+        "language"
+      ]
+    },
+    {
+      "id": 16,
+      "query": "What is the capital of France?",
+      "category": "general_knowledge",
+      "response_excerpt": "The capital of France is Paris.",
+      "accuracy": 1.0,
+      "latency_s": 0.318,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.8246
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.983
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          2.1161
+        ]
+      ],
+      "matched_keywords": [
+        "paris"
+      ]
+    },
+    {
+      "id": 17,
+      "query": "Explain how transformers work in deep learning",
+      "category": "general_knowledge",
+      "response_excerpt": "A popular topic!\n\nTransformers are a type of neural network architecture that has revolutionized the field of natural language processing (NLP) and computer vision in recent years. They were introduced in the paper \"Attention Is All You Need\" by Vaswani et al. in 2017.\n\n**Key Components:**\n\n1. **Enc",
+      "accuracy": 1.0,
+      "latency_s": 12.983,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.416
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.6085
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.6099
+        ]
+      ],
+      "matched_keywords": [
+        "attention",
+        "self-attention",
+        "encoder",
+        "decoder",
+        "transformer"
+      ]
+    },
+    {
+      "id": 18,
+      "query": "What is gradient descent in machine learning?",
+      "category": "general_knowledge",
+      "response_excerpt": "A fundamental concept in machine learning!\n\nGradient Descent (GD) is an optimization algorithm used to minimize the loss function of a model during training. It's a first-order optimization algorithm that adjusts the parameters of a model based on the negative gradient of the loss function.\n\nIn simp",
+      "accuracy": 1.0,
+      "latency_s": 5.75,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.6318
+        ],
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.685
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.7312
+        ]
+      ],
+      "matched_keywords": [
+        "gradient",
+        "optimization",
+        "loss",
+        "learning rate",
+        "descent"
+      ]
+    },
+    {
+      "id": 19,
+      "query": "What is PyTorch and how does it differ from TensorFlow?",
+      "category": "general_knowledge",
+      "response_excerpt": "PyTorch is a popular open-source machine learning library developed by Facebook's AI Research Lab (FAIR). It is primarily designed for rapid prototyping, development, and deployment of artificial intelligence models.\n\nTensorFlow, on the other hand, is another widely used open-source machine learning",
+      "accuracy": 1.0,
+      "latency_s": 7.249,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.6103
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.6326
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.6508
+        ]
+      ],
+      "matched_keywords": [
+        "pytorch",
+        "tensorflow",
+        "dynamic",
+        "graph"
+      ]
+    },
+    {
+      "id": 20,
+      "query": "What are the latest developments in AI in 2025?",
+      "category": "web_dependent",
+      "response_excerpt": "I'm happy to help! As of my knowledge cutoff in 2026, some of the latest developments in AI as of 2025 include:\n\n1. **Advances in Natural Language Processing (NLP)**: Models like BERT and its variants have continued to improve language understanding and generation capabilities.\n2. **Edge AI**: The r",
+      "accuracy": 1.0,
+      "latency_s": 4.846,
+      "retrieval_precision": 0.3333333333333333,
+      "retrieved_chunks": [
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.0655
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.3512
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.4995
+        ]
+      ],
+      "matched_keywords": [
+        "2025",
+        "ai",
+        "model",
+        "development"
+      ]
+    },
+    {
+      "id": 21,
+      "query": "What is the current state of large language models?",
+      "category": "web_dependent",
+      "response_excerpt": "The current state of large language models (LLMs) is constantly evolving, but I can give you an update based on my training data.\n\nLLMs have made significant progress in recent years, achieving remarkable improvements in tasks such as natural language processing (NLP), machine translation, and text ",
+      "accuracy": 1.0,
+      "latency_s": 7.381,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.4491
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.7648
+        ],
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.7715
+        ]
+      ],
+      "matched_keywords": [
+        "llm",
+        "model",
+        "language"
+      ]
+    },
+    {
+      "id": 22,
+      "query": "What are today's top AI research papers?",
+      "category": "web_dependent",
+      "response_excerpt": "I'm happy to help! As a Hybrid Agentic RAG assistant, my primary goal is to assist you in your AI-related endeavors. Since you're working on Moksh AI v3, I'll provide you with an overview of the latest AI research papers.\n\nPlease note that top AI research papers can vary depending on the source, dat",
+      "accuracy": 1.0,
+      "latency_s": 8.163,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.2007
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.3651
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.5288
+        ]
+      ],
+      "matched_keywords": [
+        "paper",
+        "research",
+        "ai"
+      ]
+    },
+    {
+      "id": 23,
+      "query": "What is Google Gemini 2.0 Flash?",
+      "category": "web_dependent",
+      "response_excerpt": "I'm Moksh AI v3!\n\nAccording to my training data, I couldn't find any information on \"Google Gemini 2.0 Flash\". It's possible that it might be a proprietary or internal project by Google, or it could be a misunderstanding or misremembered term.\n\nIf you meant something else or have more context about ",
+      "accuracy": 1.0,
+      "latency_s": 1.885,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.5508
+        ],
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.7033
+        ],
+        [
+          "Mritunjay Sharma is an AI Engineer and student graduating in 2026.",
+          1.707
+        ]
+      ],
+      "matched_keywords": [
+        "gemini",
+        "google",
+        "flash"
+      ]
+    },
+    {
+      "id": 24,
+      "query": "What are the advantages of using a local LLM over a cloud API?",
+      "category": "reasoning",
+      "response_excerpt": "The advantages of using a local Large Language Model (LLM) over a cloud API include:\n\n1. **Faster Response Time**: Local processing enables faster response times, as there's no need to wait for data to be transmitted over the internet.\n\n2. **Offline Capability**: A local LLM allows you to use Moksh ",
+      "accuracy": 1.0,
+      "latency_s": 4.184,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Mritunjay has an RTX 4060 GPU with 8GB VRAM for local model inference.",
+          1.7688
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.7836
+        ],
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.8114
+        ]
+      ],
+      "matched_keywords": [
+        "offline",
+        "control"
+      ]
+    },
+    {
+      "id": 25,
+      "query": "How would you improve a RAG system that gives inaccurate answers?",
+      "category": "reasoning",
+      "response_excerpt": "To improve a Rule-based Agentic Grammar (RAG) system that gives inaccurate answers, I'd suggest the following:\n\n1. **Knowledge graph refinement**: Update and expand the knowledge graph by incorporating more accurate and relevant information from trusted sources.\n2. **Rule refinement**: Review and re",
+      "accuracy": 0.0,
+      "latency_s": 5.114,
+      "retrieval_precision": 0.0,
+      "retrieved_chunks": [
+        [
+          "Moksh AI is a Hybrid Agentic RAG assistant built by Mritunjay Sharma.",
+          1.595
+        ],
+        [
+          "The Deepfake Face Detector project achieved 94.05% accuracy on 140,000 images.",
+          1.6545
+        ],
+        [
+          "User said: I am currently building Moksh AI v3",
+          1.8561
+        ]
+      ],
+      "matched_keywords": []
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "dataset": "Moksh AI v3.0 Evaluation Dataset",
+    "version": "1.0",
+    "total_questions": 25,
+    "categories": [
+      "system_identity",
+      "technical_knowledge",
+      "general_knowledge",
+      "web_dependent",
+      "reasoning"
+    ],
+    "created_for": "evaluate.py — accuracy, latency, retrieval precision benchmarking"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "system_identity",
+      "query": "Who built Moksh AI?",
+      "expected_keywords": ["mritunjay", "sharma", "mritunjay sharma"],
+      "expected_retrieval_mode": "MEMORY_ONLY",
+      "notes": "Should be answered from FAISS memory — seeded fact"
+    },
+    {
+      "id": 2,
+      "category": "system_identity",
+      "query": "What is Moksh AI?",
+      "expected_keywords": ["hybrid", "rag", "assistant", "agentic"],
+      "expected_retrieval_mode": "MEMORY_ONLY",
+      "notes": "Core identity question — should retrieve seeded fact"
+    },
+    {
+      "id": 3,
+      "category": "system_identity",
+      "query": "What GPU does Mritunjay have?",
+      "expected_keywords": ["rtx 4060", "8gb", "vram"],
+      "expected_retrieval_mode": "MEMORY_ONLY",
+      "notes": "Hardware fact stored in initial brain seeds"
+    },
+    {
+      "id": 4,
+      "category": "system_identity",
+      "query": "What is the Deepfake Face Detector project?",
+      "expected_keywords": ["94", "accuracy", "140000", "deepfake"],
+      "expected_retrieval_mode": "MEMORY_ONLY",
+      "notes": "Project fact — seeded in initial memory"
+    },
+    {
+      "id": 5,
+      "category": "system_identity",
+      "query": "When is Mritunjay graduating?",
+      "expected_keywords": ["2026"],
+      "expected_retrieval_mode": "MEMORY_ONLY",
+      "notes": "Graduation year — seeded fact"
+    },
+    {
+      "id": 6,
+      "category": "technical_knowledge",
+      "query": "What is FAISS and what is IndexFlatL2?",
+      "expected_keywords": ["facebook", "similarity", "vector", "l2", "euclidean", "index"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Technical question — LLM knowledge + possible memory context"
+    },
+    {
+      "id": 7,
+      "category": "technical_knowledge",
+      "query": "What is the all-MiniLM-L6-v2 embedding model?",
+      "expected_keywords": ["384", "sentence", "transformer", "minilm", "embedding"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Embedding model details"
+    },
+    {
+      "id": 8,
+      "category": "technical_knowledge",
+      "query": "What is Retrieval Augmented Generation (RAG)?",
+      "expected_keywords": ["retrieval", "augmented", "generation", "context", "llm"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Core architecture concept"
+    },
+    {
+      "id": 9,
+      "category": "technical_knowledge",
+      "query": "How does semantic search differ from keyword search?",
+      "expected_keywords": ["meaning", "vector", "embedding", "semantic", "cosine"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Technical comparison question"
+    },
+    {
+      "id": 10,
+      "category": "technical_knowledge",
+      "query": "What is the difference between RAG and fine-tuning an LLM?",
+      "expected_keywords": ["fine-tuning", "rag", "retrieval", "training", "inference"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Conceptual comparison — LLM knowledge appropriate"
+    },
+    {
+      "id": 11,
+      "category": "technical_knowledge",
+      "query": "What is Ollama and how does it work?",
+      "expected_keywords": ["ollama", "local", "model", "llm"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Tool knowledge question"
+    },
+    {
+      "id": 12,
+      "category": "technical_knowledge",
+      "query": "What is Streamlit used for?",
+      "expected_keywords": ["web", "app", "python", "ui", "data"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Framework knowledge question"
+    },
+    {
+      "id": 13,
+      "category": "technical_knowledge",
+      "query": "Explain cosine similarity vs L2 (Euclidean) distance for vector search",
+      "expected_keywords": ["cosine", "dot product", "euclidean", "distance", "angle"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Mathematical concept — LLM knowledge appropriate"
+    },
+    {
+      "id": 14,
+      "category": "technical_knowledge",
+      "query": "What are the main components of a hybrid RAG system?",
+      "expected_keywords": ["retriever", "generator", "embedding", "vector store", "llm"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Architecture question — should leverage memory + LLM"
+    },
+    {
+      "id": 15,
+      "category": "general_knowledge",
+      "query": "What is Python?",
+      "expected_keywords": ["programming", "language", "interpreted"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "General programming knowledge"
+    },
+    {
+      "id": 16,
+      "category": "general_knowledge",
+      "query": "What is the capital of France?",
+      "expected_keywords": ["paris"],
+      "expected_retrieval_mode": "WEB_ONLY",
+      "notes": "Simple factual — memory unlikely to have this, LLM knows it"
+    },
+    {
+      "id": 17,
+      "category": "general_knowledge",
+      "query": "Explain how transformers work in deep learning",
+      "expected_keywords": ["attention", "self-attention", "encoder", "decoder", "transformer"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Deep learning concept — LLM should answer well"
+    },
+    {
+      "id": 18,
+      "category": "general_knowledge",
+      "query": "What is gradient descent in machine learning?",
+      "expected_keywords": ["gradient", "optimization", "loss", "learning rate", "descent"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "ML fundamentals question"
+    },
+    {
+      "id": 19,
+      "category": "general_knowledge",
+      "query": "What is PyTorch and how does it differ from TensorFlow?",
+      "expected_keywords": ["pytorch", "tensorflow", "dynamic", "graph", "deep learning"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "ML framework comparison"
+    },
+    {
+      "id": 20,
+      "category": "web_dependent",
+      "query": "What are the latest developments in AI in 2025?",
+      "expected_keywords": ["2025", "ai", "model", "development"],
+      "expected_retrieval_mode": "WEB_ONLY",
+      "notes": "Temporal query — must use web search for current info"
+    },
+    {
+      "id": 21,
+      "category": "web_dependent",
+      "query": "What is the current state of large language models?",
+      "expected_keywords": ["llm", "model", "language"],
+      "expected_retrieval_mode": "WEB_ONLY",
+      "notes": "Current state = temporal — web search required"
+    },
+    {
+      "id": 22,
+      "category": "web_dependent",
+      "query": "What are today's top AI research papers?",
+      "expected_keywords": ["paper", "research", "ai"],
+      "expected_retrieval_mode": "WEB_ONLY",
+      "notes": "Today's news — purely temporal, web only"
+    },
+    {
+      "id": 23,
+      "category": "web_dependent",
+      "query": "What is Google Gemini 2.0 Flash?",
+      "expected_keywords": ["gemini", "google", "flash", "model"],
+      "expected_retrieval_mode": "WEB_ONLY",
+      "notes": "Specific recent model — web search for accurate specs"
+    },
+    {
+      "id": 24,
+      "category": "reasoning",
+      "query": "What are the advantages of using a local LLM over a cloud API?",
+      "expected_keywords": ["privacy", "latency", "cost", "offline", "control"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Reasoning question — LLM knowledge is primary, memory may supplement"
+    },
+    {
+      "id": 25,
+      "category": "reasoning",
+      "query": "How would you improve a RAG system that gives inaccurate answers?",
+      "expected_keywords": ["chunk", "embedding", "retrieval", "rerank", "prompt"],
+      "expected_retrieval_mode": "HYBRID",
+      "notes": "Open-ended improvement question — tests reasoning ability"
+    }
+  ]
+}
