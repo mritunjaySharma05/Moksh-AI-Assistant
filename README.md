@@ -279,3 +279,9 @@ DOI: [10.5281/zenodo.20444127](https://doi.org/10.5281/zenodo.20444127)
 ### v2
 
 Text-only web search, manual retrieval toggle, single chat session, no cloud fallback, no voice input, and no evaluation suite.
+
+---
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE) for the full text.

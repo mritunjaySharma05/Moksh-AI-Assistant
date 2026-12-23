@@ -1,0 +1,47 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test and type-checker caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets and environment files
+.env
+*.env
+.streamlit/secrets.toml
+
+# Local data the app creates at runtime: FAISS index, memory metadata,
+# chat sessions. Default location is ~/MokshAI_Data, outside the repo.
+MokshAI_Data/
+vector_store/
+sessions/
+faiss_index.bin
+*.faiss
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
